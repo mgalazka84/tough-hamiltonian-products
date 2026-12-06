@@ -10,6 +10,7 @@
     "product_order": 154,
     "product_path_number_lower_bound": 2
   },
+  "family_factors": 11,
   "lifted_cycles": 224,
   "negative_reduction": {
     "block_order": 9,

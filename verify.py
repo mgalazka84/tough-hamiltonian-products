@@ -6,7 +6,7 @@ from itertools import combinations
 from pathlib import Path
 
 from products import (bipartite, block_cycle, cartesian, edges, four_blocks,
-                      graph, join_copies, join_cycle, obstruction, product_cycle)
+                      graph, join_copies, join_cycle, leaf_clique_join, obstruction, product_cycle)
 
 
 def require(condition, label):
@@ -143,6 +143,27 @@ def explicit_obstruction():
             "product_path_number_lower_bound": count*p - cut_size}
 
 
+def family_factors():
+    tested = 0
+    for d in range(2, 6):
+        for t in range(1, 4):
+            h = leaf_clique_join(d, t)
+            if len(h) > 12:
+                continue
+            require(one_tough(toughness(h)), "family factor toughness")
+            require(minimum_cover(h) == max(1, (d+1)//2 - t), "family path number")
+            rows = bit_rows(h)
+            full = (1 << len(h)) - 1
+            for cut in combinations(range(len(h)), t):
+                remaining = full ^ sum(1 << v for v in cut)
+                require(components(rows, remaining) == 1, "family lower connectivity")
+            cut = [0, *range(2*d, len(h))]
+            require(components(rows, full ^ sum(1 << v for v in cut)) > 1,
+                    "family upper connectivity")
+            tested += 1
+    return tested
+
+
 def cycle_lifts():
     checked = 0
     for k in range(2, 10):
@@ -229,7 +250,8 @@ def main():
                         help="also save the full 154-vertex undirected edge list as JSON")
     args = parser.parse_args()
     report = {"small_cut_tests": small_products(), "example": explicit_obstruction(),
-              "lifted_cycles": cycle_lifts(), "positive_reduction": positive_chains(),
+              "family_factors": family_factors(), "lifted_cycles": cycle_lifts(),
+              "positive_reduction": positive_chains(),
               "negative_reduction": negative_chain()}
     if args.export_example:
         x = cartesian(bipartite(2, 12), obstruction())

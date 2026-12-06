@@ -31,11 +31,20 @@ def cartesian(g, h):
     return graph(len(g) * n, chain(first, second))
 
 
+def leaf_clique_join(d, t):
+    """H_{d,t}: parents 0..d-1, their private leaves, then t universal vertices."""
+    if d < 2 or t < 1:
+        raise ValueError("the family requires d >= 2 and t >= 1")
+    order = 2*d + t
+    links = list(combinations(range(d), 2))
+    links.extend((i, d+i) for i in range(d))
+    links.extend((u, v) for u in range(2*d, order) for v in range(u))
+    return graph(order, links)
+
+
 def obstruction():
-    """Parents 0..4, leaves 5..9, universal vertex 10."""
-    return graph(11, [*combinations(range(5), 2),
-                      *((i, 5 + i) for i in range(5)),
-                      *((i, 10) for i in range(10))])
+    """The 11-vertex factor H_{5,1} in the 154-vertex example."""
+    return leaf_clique_join(5, 1)
 
 
 def join_copies(s, f):
