@@ -1,0 +1,39 @@
+{
+  "example": {
+    "components_after_cut": 12,
+    "cut_size": 22,
+    "factor_edges": 25,
+    "factor_order": 11,
+    "factor_path_number_exact": 2,
+    "factor_toughness_exact": "1",
+    "product_edges": 614,
+    "product_order": 154,
+    "product_path_number_lower_bound": 2
+  },
+  "lifted_cycles": 224,
+  "negative_reduction": {
+    "block_order": 9,
+    "cuts_of_size_at_most_two_checked": 667,
+    "four_block_order": 36,
+    "product_order": 11100,
+    "product_path_number_lower_bound": 148,
+    "terminal_pairs_tested": 3,
+    "traceable_terminal_pairs": 0
+  },
+  "positive_reduction": {
+    "double_join_product_order": 12960,
+    "single_join_product_orders": [
+      1404,
+      3612,
+      6844
+    ],
+    "source_root_pairs": 18
+  },
+  "small_cut_tests": {
+    "exact_boundary_cases": 5,
+    "labelled_one_tough_factors": 13,
+    "max_order": 14,
+    "negative": 20,
+    "positive": 34
+  }
+}
