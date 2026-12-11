@@ -40,3 +40,46 @@ The output gives the two part sizes of the complete bipartite first factor, the 
 - Finite enumeration and explicit witnesses verify the listed instances. Toughness of the larger products and the general complexity and approximation bounds follow from the mathematical arguments.
 
 The source of NP-hardness is the Hamiltonian **cycle** theorem for planar cubic 3-connected graphs of [Garey, Johnson and Tarjan (1976)](https://doi.org/10.1137/0205049).
+
+## Products of toughness strictly greater than one
+
+The original commands above use the first factor with parts of size k and kh.
+For the strict variant, reduce the larger part to kh − 1. In a lifted cycle,
+the first detour runs between consecutive vertices in the same small-part
+fiber. Deleting this entire detour gives the cycle in the smaller product.
+The function strict_cycle in verify_interior.py performs the deletion and
+returns consecutive vertex labels for the strict product.
+
+Run the additional checks and compare their output:
+
+~~~sh
+python3 verify_interior.py > actual_interior.json
+diff -u results_interior.json actual_interior.json
+~~~
+
+These checks enumerate all separating cuts on 88 small product triples, verify
+224 strict cycle lifts, check the 72-vertex cut leaving 62 components in the
+154-vertex example, and validate a cycle on 12,880 vertices after two joins.
+
+## Census of possible second factors through order ten
+
+Requires a C++20 compiler and the graph generator geng from nauty (tested
+with version 2.9.0). The -C option generates one representative of each
+biconnected simple graph of the requested order. Some distributions install
+the program as nauty-geng.
+
+~~~sh
+c++ -O3 -std=c++20 small_factors.cpp -o small_factors
+for n in 3 4 5 6 7 8 9 10; do
+    echo "$n $(geng -q -C "$n" | ./small_factors)"
+done
+~~~
+
+The three counts after the order are the number of input graphs, the number
+without a spanning path, and the number which additionally are 1-tough.
+The corresponding table is small_factors.tsv. The program tests spanning
+paths by depth-first extension from every possible initial vertex. For each
+nontraceable graph it tests vertex cuts by component counting. Cuts deleting
+at least half the vertices cannot violate 1-toughness. Any graph passing
+both filters is also printed in graph6 format to standard error. The census
+concerns the second factor and gives no minimum order for the full product.

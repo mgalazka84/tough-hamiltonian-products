@@ -1,0 +1,10 @@
+{
+  "explicit_cut": {
+    "components": 62,
+    "deleted": 72,
+    "ratio": "36/31"
+  },
+  "small_product_triples": 88,
+  "strict_cycle_lifts": 224,
+  "strict_double_join_order": 12880
+}
